@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ouvi</title>
+
+<style>
+
+/* ===== MENU FIXO NO TOPO ===== */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #ff0000;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* sombra elegante */
+}
+
+/* container interno do menu */
+.menu-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* logo */
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* lista do menu */
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+/* links */
+.menu a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    padding-bottom: 5px;
+}
+
+/* linha animada embaixo */
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+/* hover */
+.menu a:hover::after {
+    width: 100%;
+}
+
+body {
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin:0;
+    padding:0;
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Títulos */
+h1 {
+    background-color: rgb(224, 17, 17);
+    text-align: center;
+    padding: 15px;
+    font-size: 32px;
+    margin-top: 30px;
+}
+
+/* Seção Destaque */
+.destaque {
+    padding: 40px;
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+h2 {
+  color: #00ffff;
+  text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff,
+    0 0 80px #00ffff;
+}
+
+
+.album img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.info h2 {
+    margin-bottom: 10px;
+}
+
+ol {
+    margin-left: 20px;
+}
+
+/* Categorias e Carrossel */
+.categoria {
+    padding: 40px;
+    position: relative;
+}
+
+.galeria {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+.galeria::-webkit-scrollbar {
+    display: none;
+}
+
+.galeria img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* Setas laterais */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: red;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    align-items: center;
+}
+
+.seta:hover {
+    background: darkred;
+    align-items: center;
+}
+
+.seta.esquerda {
+    left: 10px;
+    align-items: center;
+}
+
+.seta.direita {
+    right: 10px;
+    align-items: center;
+}
+
+/* Conclusão */
+    
+.conclusao:hover {
+        transform: translateY(-5px);
+}
+.conclusao {
+    width: 85%;
+    margin: 40px auto;
+    background-color: red;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+        
+    }
+
+.conclusao h3 {
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    color: darkred;
+    font-size: 35px;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    }
+ 
+    h1 {
+      animation: aparecer 1.5s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+.conclusao ul {
+     padding-left: 25px;
+    margin-top: 10px;
+    line-height: 1.6;
+    }
+    
+</style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+<nav class="menu">
+    <div class="menu-container">
+        <div class="logo">OUVI</div>
+
+        <ul>
+            <li><a href="#🎧 Internacional 🎧">🎧 Internacional 🎧</a></li>
+            <li><a href="#🎧 Nacional 🎧">🎧 Nacional 🎧</a></li>
+            <li><a href="#🎧 Gospel 🎧">🎧 Gospel 🎧</a></li>
+            <li><a href="#🎧 Bandas 🎧">🎧 Bandas 🎧</a></li>
+            <li><a href="#🎧 MPB 🎧">🎧 MPB 🎧</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Banner -->
+<hr><br><br><br><p><img src="muu.jpg" alt="Banner principal" class="banner">
+
+<!-- Álbuns em Alta -->
+<section class="destaque">
+<h1>🎵 Álbuns em Alta 🎵</h1>
+
+<div class="album">
+    <img src="lady.jpg" alt="Born This Way">
+    <div class="info">
+        <h2>Álbum: Born This Way</h2>
+        <p>Músicas mais tocadas:</p>
+        <ol>
+            <li>Born This Way</li>
+            <li>The Edge of Glory</li>
+            <li>Americano</li>
+        </ol>
+    </div>
+</div>
+
+<div class="album">
+    <img src="bili.jpg" alt="Happier Than Ever">
+    <div class="info">
+        <h2>Álbum: Happier Than Ever</h2>
+        <p>Músicas mais tocadas:</p>
+        <ol>
+            <li>Happier Than Ever</li>
+            <li>Therefore I Am</li>
+            <li>Your Power</li>
+        </ol>
+    </div>
+</div>
+
+<div class="album">
+    <img src="pedro s.webp" alt="Jetski">
+    <div class="info">
+        <h2>Álbum: Jetski</h2>
+        <p>Músicas mais tocadas:</p>
+        <ol>
+            <li>Jetski</li>
+            <li>Sequência Feiticeira</li>
+            <li>Escada do Prédio</li>
+        </ol>
+    </div>
+</div>
+</section>
+
+<!-- Internacional -->
+<section class="categoria" id="🎧 Internacional 🎧">
+<h1>🎧 Internacional 🎧</h1>
+<button class="seta esquerda" onclick="scrollGaleria('internacional', -300)">❮</button>
+<button class="seta direita" onclick="scrollGaleria('internacional', 300)">❯</button>
+
+<div class="galeria" id="internacional">
+    <a href="https://www.youtube.com/playlist?list=PLWGXKDxW301QZrzSl7hLzdYakFdayHC4l" target="_blank"><img src="the w.jpg" alt=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLxA687tYuMWiHaLuwtNz6edZMBBgrXTL_" target="_blank"><img src="tay.avif" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLxA687tYuMWgx4pL55X-MxOzo0rW52UOp" target="_blank"><img src="trav.avif" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PL2JtvykrieUxaLXkeuXRHb-pJB9XpVWtd" target="_blank"><img src="ade.jpg" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLaBDahRlkpKSNmGTkWZDHYmNf3OX6Ou5K" target="_blank"><img src="bru.avif" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLAhM_C_9-VmN7c9amTMy6W8fMhqtHRJiX" target="_blank"><img src="bili.jpg" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLlq7Qg7QtlOFHl5H5Akda0DgnwBuovWZ2" target="_blank"><img src="lady.jpg" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PLn-HxuK51km3UMDIBk58cylZdBcwAwDi5" target="_blank"><img src="lamar.webp" width="200" height=""></a>
+    <a href="https://www.youtube.com/playlist?list=PL6n7xOfvov7As9X12mcB2qBfeDh2Lmaf3" target="_blank"><img src="post.jpg" width="200" height=""></a>
+    <img src="bad.jpg" alt="">
+</div>
+</section>
+
+<!-- Nacional -->
+<section class="categoria" id="🎧 Nacional 🎧">
+<h1>🎧 Nacional 🎧</h1>
+<button class="seta esquerda" onclick="scrollGaleria('nacional', -300)">❮</button>
+<button class="seta direita" onclick="scrollGaleria('nacional', 300)">❯</button>
+
+<div class="galeria" id="nacional">
+    <img src="chico.jpg" alt="">
+    <a href="https://www.youtube.com/watch?v=tI55Zu9uZEM&list=RDtI55Zu9uZEM&start_radio=1" target="_blank"><img src="mari.jpg" width="200" height=""></a>
+    <img src="pedro.webp" alt="">
+    <img src="pablo.avif" alt="">
+    <img src="ani.avif" alt="">
+    <img src="leo.avif" alt="">
+    <img src="luan.avif" alt="">
+    <img src="rita.jpg" alt="">
+    <img src="ana.jpg" alt="">
+    <img src="gomes.jpg" alt="">
+</div>
+</section>
+
+<!-- Gospel -->
+<section class="categoria" id="🎧 Gospel 🎧">
+<h1>🎧 Gospel 🎧</h1>
+<button class="seta esquerda" onclick="scrollGaleria('gospel', -300)">❮</button>
+<button class="seta direita" onclick="scrollGaleria('gospel', 300)">❯</button>
+
+<div class="galeria" id="gospel">
+    <img src="lin.jpg" alt="">
+    <img src="sau.avif" alt="">
+    <img src="nin.jpg" alt="">
+    <img src="tu e.jpg" alt="">
+    <img src="tud.avif" alt="">
+    <img src="ard.avif" alt="">
+    <img src="e n.jpg" alt="">
+    <img src="yes.webp" alt="">
+    <a href="https://www.youtube.com/watch?v=yQbbB-woXfY&list=RDyQbbB-woXfY&start_radio=1" target="_blank"><img src="teu.webp" width="200" height=""></a>
+    <img src="gabri.avif" alt="">
+</div>
+</section>
+
+<!-- Bandas -->
+<section class="categoria" id="🎧 Bandas 🎧">
+<h1>🎧 Bandas 🎧</h1>
+<button class="seta esquerda" onclick="scrollGaleria('bandas', -300)">❮</button>
+<button class="seta direita" onclick="scrollGaleria('bandas', 300)">❯</button>
+
+<div class="galeria" id="bandas">
+    <img src="kiss.webp" alt="">
+    <img src="ganze.jpg" alt="">
+    <img src="chase.avif" alt="">
+    <img src="psi.jpg" alt="">
+    <img src="the ne.jpg" alt="">
+    <a href="https://www.youtube.com/watch?v=hT_nvWreIhg&list=RDhT_nvWreIhg&start_radio=1" target="_blank"><img src="one.jpg" width="200" height=""></a>
+    <img src="super.png" alt="">
+    <img src="Queen-Band.jpg" alt="">
+    <img src="imagin.avif" alt="">
+    <img src="play.webp" alt="">
+</div>
+</section>
+
+ <!-- MPB -->
+<section class="categoria" id="🎧 MPB 🎧">
+<h1>🎧 MPB 🎧</h1>
+<button class="seta esquerda" onclick="scrollGaleria('MPB', -300)">❮</button>
+<button class="seta direita" onclick="scrollGaleria('MPB', 300)">❯</button>
+
+<div class="galeria" id="MPB">
+    <img src="galc.webp" alt="">
+    <img src="luiz.webp" alt="">
+    <img src="xama.avif" alt="">
+    <img src="elis.webp" alt="">
+    <img src="fla.webp" alt="">
+    <a href="#" target="_blank"><img src="raça.avif" width="200" height=""></a>
+    <img src="preta.webp" alt="">
+    <img src="gil.avif" alt="">
+    <img src="cazu.jpg" alt="">
+    <img src="caet.jpg" alt="">
+</div>
+</section>
+
+<script>
+function scrollGaleria(id, valor){
+    const galeria = document.getElementById(id);
+    galeria.scrollLeft += valor;
+}
+</script>
+<!-- Conclusão -->
+    <section class="conclusao">
+        <h3>Conclusão</h3>
+        <li>Cor de fundo</li>
+        <li>Fiz uma logo</li>
+        <li>Setas laterais</li>
+        <li>animação da imagem</li>
+        <li>texto no lado da imagem</li>
+    </section>
+</body>
+</html>
